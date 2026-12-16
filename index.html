@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kế hoạch Vision 2027 &amp; Trợ lý nhắc việc — Marketing Data Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hero Banner (Signature #8DB9F0 -> #E9E8F8 -> #F5B69E) -->
+  <header class="hero-banner">
+    <div class="hero-banner-inner">
+      <div class="hero-top-row">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="live-pill" id="hero-countdown-pill">● Đang ở: Kỳ 1 Năm 2 → Hành trình Thực tập Kỳ 1 Năm 3, còn -- ngày</span>
+            <span class="ratio-pill" id="hero-mode-pill">Mô hình 80/20 · Tier 1 &amp; Tier 2</span>
+          </div>
+          <h1 id="editable-title" class="hero-title" contenteditable="true" spellcheck="false" title="Nhấp để sửa tiêu đề">
+            Kế hoạch Vision 2027 &amp; Trợ lý nhắc việc
+          </h1>
+          <p id="editable-subtitle" class="hero-subtitle" contenteditable="true" spellcheck="false" title="Nhấp để sửa mô tả">
+            Từ mục tiêu Thực tập Marketing Data Analytics Kỳ 1 Năm 3 &amp; Học bổng xuống từng tháng, tuần, ngày và từng giờ. Có chuông nhắc việc, ma trận 365 ngày, bảng giờ thực tế và xuất lịch (.ics) sang điện thoại.
+          </p>
+        </div>
+
+        <div class="hero-controls">
+          <button id="btn-cloud-status" class="pill-btn pill-cloud" type="button" title="Trạng thái đồng bộ Database đám mây">
+            <span id="cloud-status-text">☁️ Đang kết nối DB...</span>
+          </button>
+          <button id="btn-focus-mode" class="pill-btn pill-focus" type="button" title="Ẩn toàn bộ Tier 2 (Tài chính & Tiếng Trung) trong mùa thi / phỏng vấn">
+            ⚡ <span id="focus-label">Focus Mode: Tắt</span>
+          </button>
+          <button id="btn-alarm-toggle" class="pill-btn" type="button" title="Bật / Tắt chuông nhắc việc theo giờ">
+            🔔 <span id="alarm-label">Nhắc việc: Bật</span>
+          </button>
+          <button id="btn-export-ics-top" class="pill-btn pill-accent" type="button" title="Tải file .ics để nhập thẳng lịch tuần vào Google Calendar / Apple Calendar trên điện thoại">
+            📅 Xuất lịch điện thoại (.ics)
+          </button>
+          <button id="btn-theme-toggle" class="pill-btn" type="button" title="Đổi giao diện Sáng (#E9E8F8) / Tối (Dark Cockpit)">
+            <span id="theme-icon">🌙</span> <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 10-Tab Pill Navigation Bar (like video) -->
+      <nav class="main-tabs" role="tablist" aria-label="Điều hướng Kế hoạch Vision 2027">
+        <button class="tab-pill active" data-tab="today" role="tab" aria-selected="true" type="button">Hôm nay</button>
+        <button class="tab-pill" data-tab="week" role="tab" aria-selected="false" type="button">Tuần</button>
+        <button class="tab-pill" data-tab="month" role="tab" aria-selected="false" type="button">Tháng</button>
+        <button class="tab-pill" data-tab="year" role="tab" aria-selected="false" type="button">Năm</button>
+        <button class="tab-pill" data-tab="career" role="tab" aria-selected="false" type="button">Sự nghiệp &amp; Data</button>
+        <button class="tab-pill" data-tab="academic" role="tab" aria-selected="false" type="button">Học bổng &amp; Tiếng Anh</button>
+        <button class="tab-pill tier-2-item" data-tab="tier2" role="tab" aria-selected="false" type="button">Tài chính &amp; Tiếng Trung</button>
+        <button class="tab-pill" data-tab="habits" role="tab" aria-selected="false" type="button">Thói quen</button>
+        <button class="tab-pill" data-tab="print" role="tab" aria-selected="false" type="button">Lịch in</button>
+        <button class="tab-pill" data-tab="assistant" role="tab" aria-selected="false" type="button">Trợ lý nhắc việc</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Focus Mode Active Alert Strip -->
+  <div id="focus-ribbon" class="focus-ribbon" hidden>
+    <div class="focus-ribbon-inner">
+      <span><strong>⚡ CHẾ ĐỘ MÙA THI / APPLY ĐANG BẬT:</strong> Đã ẩn toàn bộ khung giờ, mục tiêu &amp; thói quen <strong>Tier 2 (Tài chính Demo &amp; Tiếng Trung)</strong> để bạn dồn 100% lực cho <strong>Thi Học bổng · Data Analytics · Apply Thực tập</strong>.</span>
+      <button id="btn-focus-off" class="mini-btn" type="button">Tắt Focus Mode</button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <!-- ==================== TAB 1: HÔM NAY (HOURLY TIMELINE) ==================== -->
+    <section id="tab-today" class="tab-view active" role="tabpanel">
+      <div class="date-toolbar card">
+        <div class="date-toolbar-left">
+          <button id="btn-today-now" class="action-btn action-primary" type="button">Hôm nay</button>
+          <div class="nav-arrow-group">
+            <button id="btn-today-prev" class="icon-btn" type="button" aria-label="Ngày trước">‹</button>
+            <input id="input-today-date" class="date-picker" type="date" aria-label="Chọn ngày" />
+            <button id="btn-today-next" class="icon-btn" type="button" aria-label="Ngày sau">›</button>
+          </div>
+          <span class="date-human-title" id="today-human-label">Thứ Tư, 16/12/2026</span>
+          <span class="phase-chip" id="today-phase-chip">Sprint Cầu Nối · Thi Cuối Kỳ 1 Năm 2</span>
+        </div>
+        <div class="date-toolbar-right">
+          <button id="btn-add-block-open" class="action-btn" type="button">+ Thêm khung giờ</button>
+        </div>
+      </div>
+
+      <!-- Inline Add Time Block Form (collapsible) -->
+      <form id="form-add-block" class="add-block-bar card" hidden>
+        <div class="add-block-fields">
+          <label>Bắt đầu <input type="time" name="start" value="15:00" required /></label>
+          <label>Kết thúc <input type="time" name="end" value="16:00" required /></label>
+          <label>Loại việc
+            <select name="cat">
+              <option value="exam">🎓 Lịch thi chính thức (HK1)</option>
+              <option value="data">Marketing Data (Tier 1)</option>
+              <option value="academic">Học trên trường / GPA (Tier 1)</option>
+              <option value="english">Tiếng Anh thực chiến (Tier 1)</option>
+              <option value="finance">Tài chính / Demo Trade (Tier 2)</option>
+              <option value="chinese">Tiếng Trung HSK (Tier 2)</option>
+              <option value="life">Sinh hoạt / Ngủ nghỉ</option>
+            </select>
+          </label>
+          <label class="grow">Nội dung chi tiết
+            <input type="text" name="title" placeholder="Ví dụ: Giải 5 câu SQL JOIN + ghi chú vào Notion..." required />
+          </label>
+        </div>
+        <div class="add-block-actions">
+          <button type="submit" class="action-btn action-primary">Lưu vào lịch ngày này</button>
+          <button type="button" id="btn-add-block-cancel" class="action-btn">Hủy</button>
+        </div>
+      </form>
+
+      <div class="today-layout">
+        <!-- Left: Hourly Timeline (06:00 -> 23:30) -->
+        <div class="card timeline-card">
+          <div class="card-head">
+            <div>
+              <h2>Dòng thời gian theo giờ</h2>
+              <p class="card-sub">Bấm vào từng khối để đánh dấu đã xong · Bấm biểu tượng 🗑 để xóa · Vạch cam đào hiển thị đúng giờ hiện tại.</p>
+            </div>
+            <div class="legend-inline" id="today-legend"></div>
+          </div>
+
+          <div class="timeline-scroll">
+            <div class="timeline-canvas" id="today-timeline-canvas">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Daily Progress, Hours Breakdown, Upcoming Reminders, Daily Note -->
+        <aside class="today-sidebar">
+          <div class="card side-card">
+            <div class="side-card-head">
+              <h3>Tiến độ ngày</h3>
+              <span class="mono-badge" id="today-progress-pct">0%</span>
+            </div>
+            <p class="side-metric-text" id="today-progress-count">0 / 0 việc đã xong</p>
+            <div class="progress-track"><div class="progress-fill" id="today-progress-bar"></div></div>
+          </div>
+
+          <div class="card side-card">
+            <div class="side-card-head">
+              <h3>Giờ theo loại việc trong ngày</h3>
+              <span class="mono-sub" id="today-total-focus">0h học tập</span>
+            </div>
+            <div class="hours-breakdown" id="today-hours-breakdown"></div>
+          </div>
+
+          <div class="card side-card">
+            <div class="side-card-head">
+              <h3>Lịch nhắc hôm nay</h3>
+              <button id="btn-test-chime-side" class="mini-btn" type="button">🔔 Thử chuông</button>
+            </div>
+            <div class="reminder-list" id="today-reminder-list"></div>
+          </div>
+
+          <div class="card side-card">
+            <div class="side-card-head">
+              <h3>Ghi chú &amp; Tổng kết cuối ngày</h3>
+              <span class="mono-sub">Tự lưu</span>
+            </div>
+            <textarea id="today-daily-note" class="daily-note-area" rows="4" placeholder="Hôm nay ship được gì thật? Có dính cạm bẫy nào trong 5 bẫy không?"></textarea>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TUẦN (WEEKLY GRID + HOURS TABLE) ==================== -->
+    <section id="tab-week" class="tab-view" role="tabpanel" hidden>
+      <div class="date-toolbar card">
+        <div class="date-toolbar-left">
+          <button id="btn-week-now" class="action-btn action-primary" type="button">Tuần này</button>
+          <div class="nav-arrow-group">
+            <button id="btn-week-prev" class="icon-btn" type="button" aria-label="Tuần trước">‹</button>
+            <span class="date-human-title" id="week-range-label">Tuần 14/12 đến 20/12/2026</span>
+            <button id="btn-week-next" class="icon-btn" type="button" aria-label="Tuần sau">›</button>
+          </div>
+        </div>
+        <div class="date-toolbar-right">
+          <span class="mono-badge" id="week-ratio-badge">Tier 1: --% · Tier 2: --%</span>
+          <button id="btn-export-ics-week" class="action-btn" type="button">📅 Xuất .ics tuần này</button>
+        </div>
+      </div>
+
+      <!-- Hours per Category Summary Table (exact match to video frame 00:05!) -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>Giờ làm theo loại việc (giờ)</h2>
+            <p class="card-sub">Tự động cộng dồn từ lịch chi tiết T2–CN bên dưới · Kiểm soát tỷ lệ vàng <strong>80% Tier 1 / 20% Tier 2</strong>.</p>
+          </div>
+          <span class="mono-badge" id="week-total-hours-badge">Tổng tuần: 0 giờ</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="week-hours-table"></table>
+        </div>
+      </div>
+
+      <!-- Full 7-Day Hourly Calendar Grid (exact match to video frame 00:06!) -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>Lịch chi tiết theo khung giờ (Thứ 2 → Chủ Nhật)</h2>
+            <p class="card-sub">Bấm vào bất kỳ ô việc nào để tick hoàn thành nhanh, hoặc bấm tiêu đề ngày để mở dòng thời gian chi tiết của ngày đó.</p>
+          </div>
+        </div>
+        <div class="week-grid-scroll">
+          <div class="week-calendar-grid" id="week-calendar-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: THÁNG (MONTHLY CALENDAR) ==================== -->
+    <section id="tab-month" class="tab-view" role="tabpanel" hidden>
+      <div class="date-toolbar card">
+        <div class="date-toolbar-left">
+          <button id="btn-month-now" class="action-btn action-primary" type="button">Tháng này</button>
+          <div class="nav-arrow-group">
+            <button id="btn-month-prev" class="icon-btn" type="button" aria-label="Tháng trước">‹</button>
+            <span class="date-human-title" id="month-title-label">Tháng 12 / 2026</span>
+            <button id="btn-month-next" class="icon-btn" type="button" aria-label="Tháng sau">›</button>
+          </div>
+        </div>
+        <div class="date-toolbar-right">
+          <span class="phase-chip" id="month-focus-chip">Trọng tâm tháng</span>
+        </div>
+      </div>
+
+      <div class="month-layout">
+        <div class="card section-card">
+          <div class="month-weekdays">
+            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+          </div>
+          <div class="month-grid" id="month-calendar-grid"></div>
+        </div>
+
+        <aside class="month-sidebar">
+          <div class="card side-card">
+            <h3>Mục tiêu trọng tâm tháng này</h3>
+            <div id="month-goals-detail" class="month-goals-box"></div>
+          </div>
+          <div class="card side-card">
+            <h3>Các mốc cứng (Hard Deadlines) 2026–2027</h3>
+            <ul class="deadline-list">
+              <li class="dl-hot"><span class="dl-date">18/12/2026</span> Thi Kinh tế chính trị (14:45 · P.2A2425)</li>
+              <li class="dl-hot"><span class="dl-date">22/12/2026</span> Thi Kinh tế lượng (13:00 · P.2B32)</li>
+              <li class="dl-hot"><span class="dl-date">24/12/2026</span> Thi Kế toán cho KD (09:30 · P.2A16)</li>
+              <li class="dl-hot"><span class="dl-date">25/12/2026</span> Thi Quản trị Marketing (07:30 · P.2B34)</li>
+              <li><span class="dl-date">29/12/2026</span> Thi KN tạo lập Văn bản (14:45 · P.2A33)</li>
+              <li class="dl-hot"><span class="dl-date">07/01/2027</span> Thi Quản trị học (09:30) + KNLVN (13:00) → XONG HK1!</li>
+              <li><span class="dl-date">08/01/2027</span> Khởi động Full Sprint Excel &amp; Marketing Data</li>
+              <li><span class="dl-date">31/03/2027</span> Ship Portfolio #1 (GA4 &amp; Looker Studio)</li>
+              <li><span class="dl-date">15/06/2027</span> Ship Portfolio #2 (SQL) &amp; #3 (Power BI) + Chốt Học bổng</li>
+              <li class="dl-hot"><span class="dl-date">01/07/2027</span> <strong>HARD DEADLINE: Gửi ngay 10 CV đầu tiên!</strong></li>
+              <li class="dl-hot"><span class="dl-date">01/09/2027</span> <strong>NORTH STAR: Onboarding Thực tập Kỳ 1 Năm 3!</strong></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: NĂM (YEAR ON ONE LINE 12x31 + Q1-Q4) ==================== -->
+    <section id="tab-year" class="tab-view" role="tabpanel" hidden>
+      <!-- Year 2027 on One Line (12 months x 31 days — exact match to video frame 00:08!) -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>Năm 2027 trên một dòng (365 ngày)</h2>
+            <p class="card-sub">Bấm vào bất kỳ ngày nào trong năm để xem hoặc cập nhật lịch ngày đó. Các mốc lớn được đánh dấu nổi bật.</p>
+          </div>
+          <span class="mono-badge" id="year-overall-badge">Tiến độ 2027: 0%</span>
+        </div>
+
+        <div class="year-legend">
+          <span class="yleg"><i class="dot dot-q1"></i>Q1: Excel + GA4 + Project #1</span>
+          <span class="yleg"><i class="dot dot-q2"></i>Q2: SQL + Power BI + Project #2–3 + Thi Học bổng</span>
+          <span class="yleg"><i class="dot dot-q3"></i>Q3: Chiến dịch Rải CV &amp; Phỏng vấn Thực tập</span>
+          <span class="yleg"><i class="dot dot-q4"></i>Q4: Thực tập Kỳ 1 Năm 3 + Mở khóa Tier 2</span>
+          <span class="yleg"><i class="dot dot-milestone"></i>Mốc cứng (Hard Deadline)</span>
+          <span class="yleg"><i class="dot dot-done"></i>Ngày đã hoàn thành ≥ 70%</span>
+        </div>
+
+        <div class="year-matrix-scroll">
+          <div class="year-matrix" id="year-matrix-grid"></div>
+        </div>
+      </div>
+
+      <!-- Q1-Q4 Roadmap with Full CRUD -->
+      <div class="section-toolbar">
+        <h2>Roadmap Q1–Q4 / 2027 (Bám sát lịch Đại học)</h2>
+        <div class="filter-pills" id="roadmap-tier-filters">
+          <button class="filter-chip active" data-tier="all" type="button">Tất cả</button>
+          <button class="filter-chip" data-tier="1" type="button">Chỉ Tier 1 (80%)</button>
+          <button class="filter-chip tier-2-item" data-tier="2" type="button">Chỉ Tier 2 (20%)</button>
+        </div>
+      </div>
+
+      <div class="quarters-grid" id="year-quarters-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 5: SỰ NGHIỆP & DATA ANALYTICS ==================== -->
+    <section id="tab-career" class="tab-view" role="tabpanel" hidden>
+      <!-- Career Telemetry Strip -->
+      <div class="kpi-strip-4">
+        <div class="card kpi-mini">
+          <span class="kpi-mini-label">ĐỘ SẴN SÀNG THỰC TẬP</span>
+          <span class="kpi-mini-val accent-blue" id="career-readiness-val">0%</span>
+          <div class="progress-track"><div class="progress-fill" id="career-readiness-bar"></div></div>
+        </div>
+        <div class="card kpi-mini">
+          <span class="kpi-mini-label">CORE DATA SKILLS</span>
+          <span class="kpi-mini-val" id="career-skills-val">0 / 28</span>
+          <span class="kpi-mini-sub">Excel → GA4 → SQL → Power BI</span>
+        </div>
+        <div class="card kpi-mini">
+          <span class="kpi-mini-label">PORTFOLIO SHIPPED</span>
+          <span class="kpi-mini-val accent-peach" id="career-portfolio-val">0 / 3</span>
+          <span class="kpi-mini-sub">Bắt buộc xong trước 01/07/2027</span>
+        </div>
+        <div class="card kpi-mini">
+          <span class="kpi-mini-label">PHỄU APPLY THỰC TẬP</span>
+          <span class="kpi-mini-val" id="career-funnel-val">0 CV / 0 Offer</span>
+          <span class="kpi-mini-sub">Mục tiêu: 35+ CV → 1–2 Offer</span>
+        </div>
+      </div>
+
+      <!-- Apply Funnel Counter -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>Phễu Apply Thực Tập Kỳ 1 Năm 3 (Tháng 7–9/2027)</h2>
+            <p class="card-sub">Quản trị quá trình xin thực tập như một Marketing Funnel thật — đo tỷ lệ chuyển đổi ở từng bước.</p>
+          </div>
+        </div>
+        <div class="funnel-grid" id="career-funnel-grid"></div>
+      </div>
+
+      <!-- 3 Portfolio Projects -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>Portfolio Studio — 3 Case Study Thực Chiến</h2>
+            <p class="card-sub">Bấm nút trạng thái để chuyển (Chưa làm → Đang làm → Đã Public) và dán link dự án khi hoàn thành.</p>
+          </div>
+        </div>
+        <div class="portfolio-grid" id="career-portfolio-grid"></div>
+      </div>
+
+      <!-- Skill Tree 5 Stages -->
+      <div class="section-toolbar">
+        <h2>Skill Tree Core Stack (Từ số 0 → Sẵn sàng đi làm)</h2>
+        <span class="card-sub">Luật 30/70 Output-First: Học lý thuyết tối đa 30%, thực hành gõ thật 70%</span>
+      </div>
+      <div class="skills-grid" id="career-skills-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 6: HỌC BỔNG & TIẾNG ANH ==================== -->
+    <section id="tab-academic" class="tab-view" role="tabpanel" hidden>
+      <!-- Real PTIT HCM HK1 Exam Schedule -->
+      <div class="card section-card exam-table-card">
+        <div class="card-head">
+          <div>
+            <h2>🎓 Lịch Thi Kết Thúc Môn HK1 2026–2027 (PTIT HCM · N25DCMR101)</h2>
+            <p class="card-sub">Bấm vào từng môn để mở lịch ôn chi tiết ngày thi đó · Đánh dấu sau khi thi xong · Xuất thẳng lịch thi sang điện thoại để không quên phòng thi!</p>
+          </div>
+          <button id="btn-export-ics-exams" class="action-btn action-primary" type="button">📅 Xuất 7 ca thi (.ics) sang điện thoại</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="academic-exam-table"></table>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card section-card">
+          <div class="card-head">
+            <div>
+              <h2>Kế Hoạch Săn Học Bổng Đại Học (2026–2027)</h2>
+              <p class="card-sub">Sửa trực tiếp GPA và Điểm Rèn Luyện từng kỳ · Chiến lược gom tín chỉ Năm 3 để vừa học giỏi vừa đi thực tập.</p>
+            </div>
+          </div>
+          <div class="semester-cards" id="academic-semesters-grid"></div>
+
+          <div class="tip-box">
+            <strong>Chiến thuật "1 mũi tên trúng 2 đích":</strong>
+            Trong mọi môn Marketing Kỳ 2 Năm 2, chủ động xung phong phụ trách mảng <em>khảo sát, làm sạch số liệu, chạy bảng tổng hợp và vẽ biểu đồ</em> cho nhóm — vừa ăn điểm A săn học bổng, vừa có thêm kinh nghiệm phân tích dữ liệu thật.
+          </div>
+        </div>
+
+        <div class="card section-card">
+          <div class="card-head">
+            <div>
+              <h2>Tiếng Anh Thực Chiến (IELTS 6.5+ / TOEIC 750+)</h2>
+              <p class="card-sub">Nhúng Tiếng Anh trực tiếp vào Data &amp; Phỏng vấn để mỗi ngày chỉ cần 30 phút nhưng tăng tốc cực nhanh.</p>
+            </div>
+            <span class="mono-badge" id="english-progress-badge">0%</span>
+          </div>
+          <div class="checklist-stack" id="english-checklist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: TÀI CHÍNH & TIẾNG TRUNG (TIER 2) ==================== -->
+    <section id="tab-tier2" class="tab-view tier-2-item" role="tabpanel" hidden>
+      <div class="two-col-grid">
+        <!-- Finance & Demo Trading Journal -->
+        <div class="card section-card">
+          <div class="card-head">
+            <div>
+              <h2>Tài Chính &amp; Demo Trading Journal (Data-Driven)</h2>
+              <p class="card-sub">Q1–Q2: <strong>100% kiến thức + Demo/Paper Trade</strong> (khóa vốn thật 0 VNĐ). Mục tiêu tối thiểu 100 lệnh có log &amp; phân tích xác suất.</p>
+            </div>
+            <span class="mono-badge peach-badge" id="trade-stats-badge">0 lệnh · Winrate 0%</span>
+          </div>
+
+          <div class="safety-rules-strip">
+            <span>🚫 Không vay nợ / dùng tiền học phí</span>
+            <span>🚫 Không đánh đòn bẩy cao khi chưa chắc</span>
+            <span>🚫 Cấm soi chart sau 22:30 tối</span>
+            <span>🔓 Mở vốn nhỏ / tích sản CK từ Q4 sau khi chốt Thực tập</span>
+          </div>
+
+          <form id="form-add-trade" class="trade-form">
+            <select name="market" required>
+              <option value="Chứng khoán">Chứng khoán</option>
+              <option value="Crypto">Crypto (Demo)</option>
+              <option value="Forex">Forex (Demo)</option>
+            </select>
+            <input type="text" name="symbol" placeholder="Mã/Cặp (vd: FPT, BTC, EURUSD)" required />
+            <input type="text" name="rr" placeholder="R:R (vd: 1:2)" value="1:2" />
+            <select name="result">
+              <option value="WIN">WIN</option>
+              <option value="LOSS">LOSS</option>
+              <option value="BE">Hòa vốn</option>
+            </select>
+            <input type="text" name="note" class="trade-note-in" placeholder="Lý do vào lệnh &amp; trạng thái tâm lý..." required />
+            <button type="submit" class="action-btn action-primary">+ Ghi lệnh Demo</button>
+          </form>
+
+          <div class="trade-log-list" id="trade-log-list"></div>
+        </div>
+
+        <!-- Chinese HSK 1-2 Tracker -->
+        <div class="card section-card">
+          <div class="card-head">
+            <div>
+              <h2>Tiếng Trung Micro-Habit (Pinyin → HSK 1–2)</h2>
+              <p class="card-sub">20–30 phút/ngày (Sàn tối thiểu 15p) · Gắn cố định 07:00 sáng hoặc 21:30 tối, tuyệt đối không tranh giờ Data.</p>
+            </div>
+            <span class="mono-badge peach-badge" id="chinese-progress-badge">0%</span>
+          </div>
+
+          <div class="vocab-counter-box">
+            <div>
+              <span class="kpi-mini-label">TỪ VỰNG HSK ĐÃ THUỘC</span>
+              <div class="vocab-num-line">
+                <span class="vocab-big" id="chinese-vocab-count">0</span>
+                <span class="vocab-goal">/ 450 từ (HSK 1–2)</span>
+              </div>
+            </div>
+            <div class="vocab-btns">
+              <button class="action-btn" type="button" data-vocab-delta="-5">−5</button>
+              <button class="action-btn" type="button" data-vocab-delta="5">+5</button>
+              <button class="action-btn action-primary" type="button" data-vocab-delta="10">+10 từ</button>
+            </div>
+          </div>
+
+          <div class="checklist-stack" id="chinese-checklist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: THÓI QUEN (31-DAY MATRIX + 5 ANTI-GOALS) ==================== -->
+    <section id="tab-habits" class="tab-view" role="tabpanel" hidden>
+      <!-- Top 3 Summary Cards (exact match to video frame 00:09!) -->
+      <div class="kpi-strip-3">
+        <div class="card kpi-mini">
+          <span class="kpi-mini-label">TIẾN ĐỘ THÓI QUEN HÔM NAY</span>
+          <span class="kpi-mini-val accent-blue" id="habit-today-stat">0 / 7</span>
+          <span class="kpi-mini-sub" id="habit-today-sub">Cố lên — hoàn thành sàn tối thiểu!</span>
+        </div>
+        <div class="card kpi-mini">
+          <span class="kpi-mini-label">THÓI QUEN ĐỀU NHẤT THÁNG</span>
+          <span class="kpi-mini-val" id="habit-best-stat">Chưa có dữ liệu</span>
+          <span class="kpi-mini-sub" id="habit-best-sub">Bấm vào các ô ngày bên dưới để tick</span>
+        </div>
+        <div class="card kpi-mini">
+          <span class="kpi-mini-label">CÁCH DÙNG &amp; LUẬT NEVER MISS TWICE</span>
+          <span class="kpi-mini-sub strong-sub">Bấm từng ô ngày 1–31 để đánh dấu. Cột hôm nay được làm nổi bật. Không bao giờ để 2 ô trống liên tiếp ở Tier 1!</span>
+        </div>
+      </div>
+
+      <!-- Monthly 31-Day Habit Matrix (exact match to video frame 00:09-00:10!) -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div class="habit-month-nav">
+            <h2>Theo dõi thói quen theo tháng</h2>
+            <div class="nav-arrow-group">
+              <button id="btn-habit-month-prev" class="icon-btn" type="button">‹</button>
+              <span class="mono-badge" id="habit-month-label">Tháng 12 / 2026</span>
+              <button id="btn-habit-month-next" class="icon-btn" type="button">›</button>
+            </div>
+          </div>
+          <span class="card-sub">Bấm vào từng ô ngày để đánh dấu ✓</span>
+        </div>
+
+        <div class="habit-matrix-scroll">
+          <table class="habit-matrix-table" id="habit-matrix-table"></table>
+        </div>
+
+        <form id="form-add-habit" class="inline-form-row">
+          <select name="tier">
+            <option value="1">Tier 1 (Sống còn)</option>
+            <option value="2">Tier 2 (Mở rộng)</option>
+          </select>
+          <input type="text" name="name" placeholder="Thêm thói quen mới (vd: Giải 2 câu SQL mỗi sáng)..." required />
+          <input type="text" name="floor" placeholder="Sàn tối thiểu (vd: 15 phút)..." />
+          <button type="submit" class="action-btn action-primary">+ Thêm thói quen</button>
+        </form>
+      </div>
+
+      <!-- 5 Anti-Goals Steel Shields -->
+      <div class="section-toolbar">
+        <h2>5 Rào Chắn Thép Chống Đủ 5 Cạm Bẫy 2026</h2>
+        <span class="card-sub">Bấm "+1 Thắng bẫy" mỗi ngày bạn đánh bại được thói quen xấu đó</span>
+      </div>
+      <div class="antigoals-grid" id="habits-antigoals-grid"></div>
+
+      <!-- Sunday 15-Minute Review Journal -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>Nhật Ký Review Chủ Nhật (15 Phút)</h2>
+            <p class="card-sub">Trả lời 3 câu hỏi thật mỗi tối Chủ Nhật để không bao giờ chạy chệch hướng quá 1 tuần.</p>
+          </div>
+        </div>
+        <form id="form-sunday-review" class="review-form">
+          <label>1. Tuần này mình đã SHIP ra kết quả/sản phẩm thật nào?
+            <textarea name="shipped" rows="2" placeholder="Ví dụ: Hoàn thành Power Query bài mẫu, giải 15 câu SQL JOIN..."></textarea>
+          </label>
+          <label>2. Trong 5 cạm bẫy, cái nào suýt (hoặc đã) kéo tụt mình tuần này?
+            <textarea name="trap" rows="2" placeholder="Ví dụ: Tối thứ 5 lướt Reels 45p làm ngủ muộn..."></textarea>
+          </label>
+          <label>3. ĐÚNG 1 việc sống còn bắt buộc chốt xong trong tuần tới?
+            <textarea name="next" rows="2" placeholder="Ví dụ: Hoàn thiện và publish Portfolio Project #1 lên LinkedIn..."></textarea>
+          </label>
+          <div class="review-submit-row">
+            <button type="submit" class="action-btn action-primary">Lưu Review Chủ Nhật</button>
+          </div>
+        </form>
+        <div class="review-list" id="review-history-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: LỊCH IN (PRINTABLE PLANNER) ==================== -->
+    <section id="tab-print" class="tab-view" role="tabpanel" hidden>
+      <div class="card section-card no-print">
+        <div class="card-head">
+          <div>
+            <h2>Bản In Lịch Tuần &amp; Tờ Dán Bàn Học 2027</h2>
+            <p class="card-sub">Thiết kế tối ưu sẵn cho khổ A4 ngang (`Landscape`) — in dán trước bàn học hoặc lưu PDF.</p>
+          </div>
+          <button id="btn-print-now" class="action-btn action-primary" type="button">🖨️ In ngay / Lưu PDF</button>
+        </div>
+      </div>
+
+      <div class="card print-sheet" id="print-sheet-preview"></div>
+    </section>
+
+    <!-- ==================== TAB 10: TRỢ LÝ NHẮC VIỆC & .ICS ==================== -->
+    <section id="tab-assistant" class="tab-view" role="tabpanel" hidden>
+      <div class="two-col-grid">
+        <div class="card section-card">
+          <div class="card-head">
+            <div>
+              <h2>Cài Đặt Chuông &amp; Thông Báo Nhắc Việc</h2>
+              <p class="card-sub">Trợ lý tự động kiểm tra lịch ngày hôm nay mỗi 30 giây, phát chuông nhẹ và bật thông báo trình duyệt trước giờ bắt đầu.</p>
+            </div>
+          </div>
+
+          <div class="assistant-settings">
+            <label class="setting-row">
+              <span>Bật chuông nhắc việc bằng âm thanh</span>
+              <input type="checkbox" id="chk-sound-enabled" />
+            </label>
+            <label class="setting-row">
+              <span>Nhắc trước khi đến khung giờ (phút)</span>
+              <select id="select-lead-minutes">
+                <option value="0">Đúng giờ (0 phút)</option>
+                <option value="5">Trước 5 phút</option>
+                <option value="10">Trước 10 phút</option>
+                <option value="15">Trước 15 phút</option>
+              </select>
+            </label>
+            <div class="setting-actions">
+              <button id="btn-request-notif" class="action-btn" type="button">🔔 Cấp quyền thông báo trình duyệt</button>
+              <button id="btn-test-alarm" class="action-btn action-primary" type="button">🔊 Thử chuông &amp; thông báo ngay</button>
+            </div>
+            <p class="card-sub" id="notif-permission-status">Trạng thái quyền thông báo: Đang kiểm tra...</p>
+          </div>
+        </div>
+
+        <div class="card section-card">
+          <div class="card-head">
+            <div>
+              <h2>Xuất Lịch Sang Điện Thoại (.ics) &amp; Sao Lưu Dữ Liệu</h2>
+              <p class="card-sub">Xuất toàn bộ thời khóa biểu tuần ra file `.ics` chuẩn quốc tế để nhập 1 chạm vào Google Calendar / Apple Calendar có sẵn chuông báo điện thoại.</p>
+            </div>
+          </div>
+
+          <div class="export-stack">
+            <button id="btn-export-ics-main" class="action-btn action-primary full-btn" type="button">
+              📅 Tải file lịch tuần hiện tại (.ics) cho Điện thoại
+            </button>
+            <button id="btn-export-ics-exams-2" class="action-btn full-btn" type="button">
+              🎓 Tải file Lịch Thi HK1 PTIT HCM (.ics — nhắc trước 60p &amp; 1 ngày kèm phòng thi)
+            </button>
+            <button id="btn-export-ics-deadlines" class="action-btn full-btn" type="button">
+              🎯 Tải file các mốc Hard Deadlines 2027 (.ics)
+            </button>
+            <hr class="soft-divider" />
+            <div class="backup-row">
+              <button id="btn-backup-json" class="action-btn" type="button">↓ Tải Backup dữ liệu (.json)</button>
+              <label class="action-btn file-btn">
+                ↑ Khôi phục từ file (.json)
+                <input id="input-restore-json" type="file" accept="application/json" hidden />
+              </label>
+              <button id="btn-reset-all" class="action-btn btn-danger" type="button">↺ Đặt lại mặc định</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cloud Database & PIN Protection Card -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>☁️ Đồng Bộ Database Đám Mây &amp; Khóa Mã PIN Cá Nhân</h2>
+            <p class="card-sub">Mọi thay đổi (lịch theo giờ, 8 ca thi PTIT, thói quen 31 ngày, Skill Tree, Demo Trading) tự động lưu lên <strong>Postgres Database</strong> để mở trên điện thoại và laptop luôn đồng bộ.</p>
+          </div>
+          <span class="mono-badge" id="db-detail-badge">Đang kiểm tra kết nối...</span>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="cloud-box">
+            <p class="card-sub" id="db-last-sync">Lần đồng bộ gần nhất: Chưa đồng bộ</p>
+            <div class="setting-actions" style="margin-top:10px">
+              <button id="btn-cloud-push" class="action-btn action-primary" type="button">☁️ Lưu lên Database ngay</button>
+              <button id="btn-cloud-pull" class="action-btn" type="button">↻ Tải bản mới nhất từ Cloud</button>
+            </div>
+          </div>
+
+          <form id="form-pin-settings" class="cloud-box">
+            <strong style="font-size:0.86rem">🔐 Bảo vệ link public bằng Mã PIN cá nhân</strong>
+            <p class="card-sub" id="pin-status-text" style="margin:4px 0 10px">Chưa đặt mã PIN — ai có link đều có thể sửa dữ liệu.</p>
+            <div class="pin-form-row">
+              <input type="password" name="currentPin" placeholder="PIN hiện tại (nếu đã có)" autocomplete="off" />
+              <input type="password" name="newPin" placeholder="Mã PIN mới (4–20 ký tự)" autocomplete="off" />
+            </div>
+            <label class="pin-check-label">
+              <input type="checkbox" name="privateRead" id="chk-pin-private" />
+              <span>Ẩn toàn bộ nội dung với người lạ nếu chưa nhập PIN (Chế độ Riêng tư)</span>
+            </label>
+            <div class="setting-actions" style="margin-top:10px">
+              <button type="submit" class="action-btn action-primary">Lưu / Đổi mã PIN</button>
+              <button type="button" id="btn-clear-pin" class="action-btn btn-danger">Gỡ mã PIN</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Editable Countdown Dates -->
+      <div class="card section-card">
+        <div class="card-head">
+          <div>
+            <h2>Tùy Chỉnh Mốc Đếm Ngược 2027</h2>
+            <p class="card-sub">Điều chỉnh ngày mục tiêu nếu lịch học trường bạn thay đổi.</p>
+          </div>
+        </div>
+        <div class="deadline-inputs-row">
+          <label>Hard Deadline gửi 10 CV đầu tiên:
+            <input type="date" id="input-setting-apply-date" />
+          </label>
+          <label>Mốc Onboarding Thực tập Kỳ 1 Năm 3:
+            <input type="date" id="input-setting-intern-date" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Live Next-Task Reminder Widget (exact match to bottom-right pill in video!) -->
+  <div id="floating-assistant" class="floating-assistant no-print" role="status" aria-live="polite">
+    <div class="fa-icon">🔔</div>
+    <div class="fa-body">
+      <div class="fa-top" id="fa-countdown">Đang tải lịch hôm nay...</div>
+      <div class="fa-task" id="fa-next-task">Mở tab Hôm nay để xem dòng thời gian</div>
+    </div>
+    <button id="fa-jump-btn" class="fa-btn" type="button" title="Mở lịch hôm nay">Xem</button>
+  </div>
+
+  <!-- PIN Unlock Modal (when Cloud DB is locked) -->
+  <div id="pin-modal" class="pin-modal" hidden>
+    <div class="card pin-modal-card">
+      <span class="phase-chip">🔐 VISION 2027 · BẢO MẬT CÁ NHÂN</span>
+      <h2 style="margin:10px 0 6px">Nhập Mã PIN Để Mở Khóa</h2>
+      <p class="card-sub" id="pin-modal-desc">Nhập mã PIN cá nhân của bạn để đồng bộ và chỉnh sửa dữ liệu trên Database.</p>
+      <form id="form-pin-unlock" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+        <input id="input-pin-unlock" type="password" placeholder="Nhập mã PIN..." autocomplete="off" required />
+        <label class="pin-check-label">
+          <input type="checkbox" id="chk-remember-pin" checked />
+          <span>Ghi nhớ PIN trên thiết bị này</span>
+        </label>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+          <button type="button" id="btn-pin-cancel" class="action-btn">Xem chế độ đọc</button>
+          <button type="submit" class="action-btn action-primary">Mở khóa →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

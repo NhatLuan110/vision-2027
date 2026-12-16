@@ -1,0 +1,13 @@
+{
+  "name": "vision-2027-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vision 2027 & Personal Assistant — Marketing Data Analytics Planner with Postgres cloud sync",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.0.2"
+  }
+}
